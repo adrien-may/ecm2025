@@ -55,7 +55,8 @@ def session(db, request):
     db.session = common.Session
 
     def teardown():
-        transaction.rollback()
+        if getattr(transaction, "is_active", False):
+            transaction.rollback()
         connection.close()
         common.Session.remove()
     request.addfinalizer(teardown)

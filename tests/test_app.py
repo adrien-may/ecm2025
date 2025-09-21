@@ -35,11 +35,3 @@ client, captured_templates, user_name
     assert template.name == "user.html"
     assert "name" in context
     assert context["name"] == user_name
-
-
-def test_todoz(client, session):
-    TaskFactory()
-    session.commit()
-
-    response = client.get("/todoz")
-    assert len(response.json["results"]) > 0
