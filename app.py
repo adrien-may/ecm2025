@@ -1,6 +1,7 @@
 import os
 import warnings
 from flask import Flask, app, render_template
+from flask_cors import CORS
 from flask_marshmallow import Marshmallow
 from flask_migrate import Migrate
 from flask_smorest import Api, Blueprint, abort
@@ -17,6 +18,7 @@ ma = Marshmallow()
 
 def create_app():
     app = Flask(__name__)
+    CORS(app)
 
     warnings.filterwarnings(
         "ignore",
